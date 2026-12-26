@@ -20,8 +20,8 @@
 .cards.single .route,.cards.single .gain{max-width:700px}
 .day-explorer{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:24px;align-items:start}
 .daylist{list-style:none;padding:0;margin:0;min-width:0}
-.daylist li{border-bottom:1px solid var(--line);min-width:0}
-.daylist li:last-child{border-bottom:0}
+.daylist>li{border-bottom:1px solid var(--line);min-width:0}
+.daylist>li:last-child{border-bottom:0}
 .day-choice{display:grid;grid-template-columns:29px minmax(0,1fr) 12px;align-items:start;gap:9px;width:100%;border:1px solid transparent;background:transparent;font:inherit;font-size:14px;line-height:1.4;color:var(--ink);text-align:left;padding:11px 9px;border-radius:7px;cursor:pointer}
 .day-choice .chevron{color:var(--muted);font-size:16px;line-height:1.25}
 .day-choice.special:not([aria-pressed="true"]){background:#f4eee3}
@@ -48,7 +48,7 @@
 .preview-note{font-size:12px;color:var(--muted);line-height:1.4;margin:6px 0 0;padding-top:9px;border-top:1px solid var(--line)}
 .day-help{color:var(--muted);font-size:12px;margin:-6px 0 15px}
 @media screen and (min-width:820px){.cards.single .cardhead{padding:24px 27px 20px}.cards.single .section{padding:23px 27px}.cards.single .ratings li{font-size:15px}}
-@media(max-width:819px){.day-explorer{display:block}.day-choice{font-size:15px;padding:12px 7px}.day-choice[aria-pressed="true"] .chevron{transform:rotate(90deg)}.preview{margin:6px 0 13px;padding:12px}.preview h4{font-size:22px}.timeblocks li{grid-template-columns:68px minmax(0,1fr);font-size:13px}.gallery{gap:5px}.gallery figcaption{font-size:10px}.daylist li{padding:0}}
+@media(max-width:819px){.day-explorer{display:block}.day-choice{font-size:15px;padding:12px 7px;scroll-margin-top:88px}.day-choice[aria-pressed="true"] .chevron{transform:rotate(90deg)}.preview{margin:6px 0 13px;padding:12px}.preview h4{font-size:22px}.timeblocks li{grid-template-columns:68px minmax(0,1fr);font-size:13px}.gallery{gap:5px}.gallery figcaption{font-size:10px}.daylist>li{padding:0}}
 @media print{.day-explorer{display:block}.preview,.day-help,.chevron{display:none}.day-choice{padding:5px 0;border:0!important;background:none!important}}
 </style>
 </head>
@@ -120,7 +120,7 @@ cards.classList.toggle('single',current!=="all");
 cards.innerHTML=options.filter(d=>current==="all"||d.id===current).map(card).join("");
 tabs.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.view===current))); if(current!=="all")selectDay(selectedDays[current]);
 }
-cards.addEventListener("click",e=>{const btn=e.target.closest(".day-choice");if(btn)selectDay(Number(btn.dataset.day));});
+cards.addEventListener("click",e=>{const btn=e.target.closest(".day-choice");if(btn){selectDay(Number(btn.dataset.day));if(mobileLayout.matches)btn.scrollIntoView({block:"start",behavior:"auto"});}});
 function fromHash(){return location.hash.slice(1)||'all'}
 tabs.forEach(btn=>btn.addEventListener("click",()=>{
 const v=btn.dataset.view;if(v===current)return;
