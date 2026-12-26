@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f5ee">
+<title>Japan 2027 · Itinerary comparison</title>
+<style>
+:root{--bg:#f8f5ee;--paper:#fffdf8;--ink:#182c2b;--muted:#62726c;--line:#deded1;--accent:#a5362e;--tokyo:#46697f;--kyoto:#bf853f;--hakone:#267c78;--takayama:#ad4b5c;--nikko:#657b43;--shadow:0 8px 34px #172f2610;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #9d9a55;outline-offset:3px}button,summary{-webkit-tap-highlight-color:transparent}
+.wrap{width:min(1280px,100%);margin:auto;padding:0 24px 48px}.mast{padding:38px 0 26px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:24px;align-items:flex-end}.kicker{color:var(--accent);font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;margin:0 0 9px}.mast h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em;font-size:clamp(40px,6vw,65px);line-height:1;margin:0 0 12px}.mast p{font-size:16px;color:var(--muted);margin:0;max-width:650px}.share{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:12px 18px;border-radius:10px;font-weight:680;min-height:46px}.share:hover{border-color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}.metric{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:13px 15px;display:flex;gap:10px;align-items:center}.metric b{font:600 24px Georgia,serif;color:var(--accent);white-space:nowrap}.metric span{color:var(--muted);font-size:13px;line-height:1.25}.tabs{display:flex;gap:8px;margin:28px 0 18px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}.tabs button{min-height:44px;flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 8px;border-radius:11px;font-weight:650;white-space:normal;line-height:1.2}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.tabs button:hover:not([aria-pressed=true]){background:#e9eadd}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.cards.single{grid-template-columns:minmax(0,760px);justify-content:center}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.cardhead{padding:23px 20px 19px;border-top:5px solid var(--key)}.cardname{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.letter{display:grid;place-items:center;color:white;background:var(--key);border-radius:10px;width:38px;height:38px;flex:none;font-weight:800;font-size:19px}.card h2{font-family:Georgia,serif;font-size:26px;line-height:1.12;letter-spacing:-.02em;font-weight:500;margin:2px 0 6px}.subtitle{color:var(--muted);margin:0;font-size:13px}.route{display:flex;gap:4px;margin-top:21px}.stop{min-width:0;flex:var(--n);color:var(--ink)}.stop .bar{height:10px;background:var(--c);border-radius:3px;margin-bottom:6px}.stop b{font-size:12px;display:block;line-height:1.25;overflow-wrap:anywhere}.stop span{font-size:11px;color:var(--muted)}.gain{margin:15px 0 0;padding:11px 12px;background:#edf3e9;border-radius:9px;color:#325b42;font-size:13px;line-height:1.45}.section{padding:19px 20px;border-top:1px solid var(--line)}.section h3{margin:0 0 13px;font-size:16px;font-weight:750}.days{list-style:none;margin:0;padding:0}.days li{display:grid;grid-template-columns:26px 1fr;gap:9px;padding:9px 0;border-bottom:1px solid #efeee6;font-size:13.5px;line-height:1.45}.days li:last-child{border-bottom:0}.num{font-size:12px;font-variant-numeric:tabular-nums;font-weight:750;color:var(--muted);padding-top:1px;white-space:nowrap}.days li.special{padding:9px 8px;margin:0 -8px;background:#f4eee3;border-radius:7px;border-bottom-color:transparent}.days li.special .num{color:var(--accent)}.days li strong{color:var(--accent)}
+.loss-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.loss-title h3{margin:0}.threshold{white-space:nowrap;color:var(--muted);font-size:12px}.lossnote{margin:8px 0 12px;font-size:13px;color:var(--muted)}.ratings{list-style:none;padding:0;margin:0}.ratings li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #efeee6;font-size:13px}.ratings li:last-child{border-bottom:0}.score{min-width:43px;text-align:right;font-variant-numeric:tabular-nums;font-weight:750;color:#85564a}.alt{font-size:11px;display:block;color:var(--muted);margin-top:2px}.addon{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}.addon h4{font-size:13px;margin:0 0 5px;color:#596b5a}.note{margin:16px 0 0;color:var(--muted);font-size:12px}.common{margin-top:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.common h2{font:500 27px/1.15 Georgia,serif;margin:0 0 6px}.common>p{color:var(--muted);margin:0 0 13px;font-size:14px}.common .ratings li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;font-size:14px}.opportunity{color:var(--muted);font-size:13px}.footer{margin:23px auto 0;max-width:750px;text-align:center;font-size:12px;color:var(--muted);line-height:1.55}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:10px 18px;border-radius:9px;background:var(--ink);color:white;font-size:14px;z-index:12;box-shadow:var(--shadow)}.toast[hidden]{display:none}
+@media(max-width:950px){.wrap{padding:0 18px 35px}.cards{grid-template-columns:1fr}.cardhead,.section{padding-left:22px;padding-right:22px}.card h2{font-size:29px}.days li,.ratings li{font-size:15px}.stop b{font-size:14px}.stop span{font-size:12px}.mast h1{font-size:clamp(42px,8vw,58px)}.cardhead{padding-top:20px}.tabs{margin-top:17px}.cards.single{grid-template-columns:1fr}}
+@media(max-width:550px){.wrap{padding:0 12px 30px}.mast{display:block;padding:26px 4px 19px}.mast h1{font-size:42px}.mast p{font-size:14px}.share{margin-top:17px;width:100%;padding:10px 15px}.metrics{grid-template-columns:repeat(2,1fr);margin:13px 0;gap:7px}.metric{padding:10px 9px;gap:8px}.metric b{font-size:23px}.metric span{font-size:12px}.tabs{gap:5px;margin:10px -2px 10px;padding:8px 2px}.tabs button{font-size:13px;padding:9px 5px}.cardhead,.section{padding-left:15px;padding-right:15px}.card{border-radius:16px}.common{padding:17px 15px}.common .ratings li{grid-template-columns:1fr auto;gap:3px 10px}.common .ratings .opportunity{grid-column:1;grid-row:auto}.common .ratings .score{grid-column:2;grid-row:1/3}.days li{font-size:14px}.ratings li{font-size:14px}.footer{text-align:left;padding:0 4px}.stop b{font-size:12px}.stop span{font-size:11px}.card h2{font-size:26px}}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.share,.tabs{display:none}.cards,.cards.single{display:block}.card{box-shadow:none;margin-bottom:15px;break-inside:avoid}.metric{padding:6px}.mast{padding:0 0 12px}.section{padding:10px 15px}.days li,.ratings li{padding:4px 0}.common{margin-top:12px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="mast">
+<div><p class="kicker">October 2027 · Group trip</p><h1>Three ways to Japan</h1><p>Compare three possible routes, day by day, and see which highly rated experiences each leaves behind.</p></div>
+<button type="button" id="share" class="share">Share this view</button>
+</header>
+<div class="metrics" aria-label="Trip assumptions"><div class="metric"><b>10</b><span>nights in Japan</span></div><div class="metric"><b>4</b><span>nights in Kyoto</span></div><div class="metric"><b>2</b><span>nights at a ryokan destination</span></div><div class="metric"><b>2</b><span>final Tokyo luxury hotel nights</span></div></div>
+<nav class="tabs" aria-label="Choose an itinerary"><button type="button" data-view="all">Compare all</button><button type="button" data-view="A">A · Classic</button><button type="button" data-view="B">B · Festival</button><button type="button" data-view="C">C · Nature</button></nav>
+<section class="cards" id="cards" aria-live="polite"></section>
+<section class="common"><h2>High-rated extras</h2><p>Not yet scheduled in any option. These could be added if the timing works, without changing the overnight routes.</p><ul class="ratings" id="extras"></ul></section>
+<footer class="footer">All three assume round-trip Tokyo flights. Ratings are four travelers' aggregate scores out of 5 (snapshot: December 26, 2026). Activities rated 3.75 or higher are shown as sacrifices or unscheduled extras. Equivalent ryokan and onsen experiences are not necessarily lost. Dates, hotel availability, travel times and reservations have not been finalized. The Takayama autumn festival is held October 9–10; verify the 2027 program before booking.</footer>
+</main><div class="toast" id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const colors={Tokyo:"--tokyo",Kyoto:"--kyoto",Hakone:"--hakone",Takayama:"--takayama",Nikko:"--nikko"};
+const arrive="Arrive in Tokyo",tokyo="Asakusa, Akihabara and themed café",kyoto="Travel to Kyoto, Gion and dinner",nara="Nara deer and Great Buddha",arashiyama="Arashiyama, bamboo forest and scenic railway",kyoto2="Tea ceremony, Fushimi Inari and optional Uji",returnTokyo="Tokyo, check into luxury hotel, Shibuya and gaming stores",luxury="Hotel relaxation, teamLab or free time",home="Breakfast and fly home";
+const sharedOut=[["Kusatsu hot-spring town",4],["Miyajima ryokan and onsen",3.75],["Lake Kawaguchiko Fuji views",3.75],["Hiroshima Shukkeien Garden",3.75]];
+const takayamaOut=[["Takayama autumn festival",4.25],["Takayama historic old town",4],["Takayama Hida Folk Village",4],["Kamikochi Japanese Alps",3.75],["Shirakawa-go village",3.75]];
+const hakoneOut=[["Hakone onsen resort",4.75,true],["Hakone shrine and lake",3.75]];
+const nikkoOut=[["Nikko lake and waterfalls",4.25]];
+const substitutedShared=sharedOut.map(x=>x[0]==="Kusatsu hot-spring town"||x[0]==="Miyajima ryokan and onsen"?[x[0],x[1],true]:x);
+const options=[
+{id:"A",name:"Classic Japan",subtitle:"Best for convenience and relaxation",key:"--hakone",route:[["Tokyo",2],["Kyoto",4],["Hakone",2],["Tokyo",2]],gain:"Simplest transportation, potential Mount Fuji views and dedicated resort relaxation.",days:[arrive,tokyo,kyoto,nara,arashiyama,kyoto2,"Hakone, ryokan dinner and onsen","Lake Ashi, Hakone shrine and resort relaxation",returnTokyo,luxury,home],special:[7,9,10],out:[...takayamaOut,...nikkoOut,...sharedOut],add:[]},
+{id:"B",name:"Festival & Mountain Towns",subtitle:"Best for unique cultural experiences",key:"--takayama",route:[["Tokyo",2],["Takayama",2],["Kyoto",4],["Tokyo",2]],gain:"Traditional Japanese festival, historic mountain town and ryokan experience.",days:[arrive,tokyo,"Takayama historic old town, ryokan dinner and onsen","Takayama autumn festival, onsen relaxation",kyoto,nara,arashiyama,kyoto2,returnTokyo,luxury,home],special:[3,4,9,10],out:[...hakoneOut,...nikkoOut,...substitutedShared],add:[["Hida Folk Village",4],["Kamikochi Japanese Alps",3.75],["Shirakawa-go village",3.75]],note:"Comparable onsen experiences are available in Takayama. Festival dates must align with the trip."},
+{id:"C",name:"Nature & Mountain Scenery",subtitle:"Best for natural scenery",key:"--nikko",route:[["Tokyo",2],["Nikko",2],["Kyoto",4],["Tokyo",2]],gain:"National park scenery, waterfalls, mountain lakes and a scenic ryokan retreat.",days:[arrive,tokyo,"Nikko Toshogu Shrine, lakeside ryokan and onsen","Kegon Falls, Lake Chuzenji, nature walks and onsen",kyoto,nara,arashiyama,kyoto2,returnTokyo,luxury,home],special:[3,4,9,10],out:[...hakoneOut,...takayamaOut,...substitutedShared],add:[],note:"Comparable onsen experiences are available in Nikko."}
+];
+const extras=[["Okochi Sanso Garden",3.75,"Arashiyama day"],["Nintendo Museum",3.75,"Uji excursion"],["Woodblock printing workshop",3.75,"Kyoto cultural day"],["Nijo Castle",3.75,"Kyoto cultural day"],["Dotonbori and dinner",3.75,"Osaka evening"]];
+const fmt=n=>n.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const scoreList=items=>[...items].sort((a,b)=>b[1]-a[1]).map(([name,rating,sub])=>'<li><div>'+esc(name)+(sub?'<span class="alt">Comparable experience elsewhere</span>':'')+'</div><span class="score">'+fmt(rating)+'</span></li>').join("");
+function routeHtml(route){return '<div class="route" aria-label="'+esc(route.map(([place,n])=>n+' nights in '+place).join(', '))+'">'+route.map(([place,n])=>'<div class="stop" style="--n:'+n+';--c:var('+colors[place]+')"><div class="bar"></div><b>'+esc(place)+'</b><span>'+n+' nights</span></div>').join('')+'</div>'}
+function card(d){
+return '<article class="card" style="--key:var('+d.key+')" aria-label="Option '+d.id+'"><header class="cardhead"><div class="cardname"><span class="letter">'+d.id+'</span><div><h2>'+esc(d.name)+'</h2><p class="subtitle">'+esc(d.subtitle)+'</p></div></div>'+routeHtml(d.route)+'<p class="gain"><strong>Gain:</strong> '+esc(d.gain)+'</p></header><section class="section"><h3>Day by day</h3><ol class="days">'+d.days.map((t,i)=>'<li'+(d.special.includes(i+1)?' class="special"':'')+'><span class="num">D'+(i+1)+'</span><span>'+(d.id==="B"&&i===3?'<strong>Takayama autumn festival</strong>, onsen relaxation':esc(t))+'</span></li>').join('')+'</ol></section><section class="section"><div class="loss-title"><h3>Sacrifices</h3><span class="threshold">3.75+ / 5</span></div><p class="lossnote">Highly rated activities outside this route.</p><ul class="ratings">'+scoreList(d.out)+'</ul>'+(d.add.length?'<div class="addon"><h4>Possible Takayama add-ons (not scheduled)</h4><ul class="ratings">'+scoreList(d.add)+'</ul></div>':'')+(d.note?'<p class="note">'+esc(d.note)+'</p>':'')+'</section></article>'}
+const cards=document.getElementById("cards");
+const tabs=[...document.querySelectorAll("[data-view]")];
+let current="all";
+function render(view){
+current=["A","B","C","all"].includes(view)?view:"all";
+cards.classList.toggle('single',current!=="all");
+cards.innerHTML=options.filter(d=>current==="all"||d.id===current).map(card).join("");
+tabs.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.view===current)));
+}
+function fromHash(){return location.hash.slice(1)||'all'}
+tabs.forEach(btn=>btn.addEventListener("click",()=>{
+const v=btn.dataset.view;if(v===current)return;
+location.hash=v;render(v);
+}));
+window.addEventListener("hashchange",()=>render(fromHash()));
+render(fromHash());
+document.getElementById("extras").innerHTML=extras.map(([name,rating,place])=>'<li><span>'+esc(name)+'</span><span class="opportunity">'+esc(place)+'</span><span class="score">'+fmt(rating)+'</span></li>').join("");
+const toast=document.getElementById("toast");
+let toastTimer;
+function notify(message){toast.textContent=message;toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.hidden=true,2700)}
+document.getElementById("share").addEventListener("click",async()=>{
+ const url=new URL(location.href);url.hash=current;
+ if(navigator.share){try{await navigator.share({title:"Japan 2027 · Itinerary comparison",url:url.href});return}catch(e){if(e.name==="AbortError")return}}
+ try{await navigator.clipboard.writeText(url.href);notify("Link copied")}catch(e){window.prompt("Copy this link:",url.href)}
+});
+</script>
+</body>
+</html>
