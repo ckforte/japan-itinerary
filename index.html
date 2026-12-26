@@ -14,6 +14,22 @@
 @media(max-width:950px){.wrap{padding:0 18px 35px}.cards{grid-template-columns:1fr}.cardhead,.section{padding-left:22px;padding-right:22px}.card h2{font-size:29px}.days li,.ratings li{font-size:15px}.stop b{font-size:14px}.stop span{font-size:12px}.mast h1{font-size:clamp(42px,8vw,58px)}.cardhead{padding-top:20px}.tabs{margin-top:17px}.cards.single{grid-template-columns:1fr}}
 @media(max-width:550px){.wrap{padding:0 12px 30px}.mast{display:block;padding:26px 4px 19px}.mast h1{font-size:42px}.mast p{font-size:14px}.share{margin-top:17px;width:100%;padding:10px 15px}.metrics{grid-template-columns:repeat(2,1fr);margin:13px 0;gap:7px}.metric{padding:10px 9px;gap:8px}.metric b{font-size:23px}.metric span{font-size:12px}.tabs{gap:5px;margin:10px -2px 10px;padding:8px 2px}.tabs button{font-size:13px;padding:9px 5px}.cardhead,.section{padding-left:15px;padding-right:15px}.card{border-radius:16px}.common{padding:17px 15px}.common .ratings li{grid-template-columns:1fr auto;gap:3px 10px}.common .ratings .opportunity{grid-column:1;grid-row:auto}.common .ratings .score{grid-column:2;grid-row:1/3}.days li{font-size:14px}.ratings li{font-size:14px}.footer{text-align:left;padding:0 4px}.stop b{font-size:12px}.stop span{font-size:11px}.card h2{font-size:26px}}
 @media print{body{background:white}.wrap{max-width:none;padding:0}.share,.tabs{display:none}.cards,.cards.single{display:block}.card{box-shadow:none;margin-bottom:15px;break-inside:avoid}.metric{padding:6px}.mast{padding:0 0 12px}.section{padding:10px 15px}.days li,.ratings li{padding:4px 0}.common{margin-top:12px}}
+/* Individual views pair the itinerary with its tradeoffs on larger screens. */
+.single-extras{margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
+.single-extras h3{margin-bottom:4px}
+.single-extras p{font-size:12px;color:var(--muted);margin:0 0 8px}
+.single-extras .opportunity{display:block;font-size:12px;margin-top:2px}
+.common[hidden]{display:none}
+@media screen and (min-width:820px){
+.cards.single{grid-template-columns:minmax(0,1100px)}
+.cards.single .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cards.single .cardhead{grid-column:1/-1;padding:24px 27px 20px}
+.cards.single .section{padding:23px 27px}
+.cards.single .section+.section{border-left:1px solid var(--line)}
+.cards.single .days li,.cards.single .ratings li{font-size:15px}
+.cards.single .route{max-width:700px}
+.cards.single .gain{max-width:700px}
+}
 </style>
 </head>
 <body>
@@ -25,7 +41,7 @@
 <div class="metrics" aria-label="Trip assumptions"><div class="metric"><b>10</b><span>nights in Japan</span></div><div class="metric"><b>4</b><span>nights in Kyoto</span></div><div class="metric"><b>2</b><span>nights at a ryokan destination</span></div><div class="metric"><b>2</b><span>final Tokyo luxury hotel nights</span></div></div>
 <nav class="tabs" aria-label="Choose an itinerary"><button type="button" data-view="all">Compare all</button><button type="button" data-view="A">A · Classic</button><button type="button" data-view="B">B · Festival</button><button type="button" data-view="C">C · Nature</button></nav>
 <section class="cards" id="cards" aria-live="polite"></section>
-<section class="common"><h2>High-rated extras</h2><p>Not yet scheduled in any option. These could be added if the timing works, without changing the overnight routes.</p><ul class="ratings" id="extras"></ul></section>
+<section class="common" id="common"><h2>High-rated extras</h2><p>Not yet scheduled in any option. These could be added if the timing works, without changing the overnight routes.</p><ul class="ratings" id="extras"></ul></section>
 <footer class="footer">All three assume round-trip Tokyo flights. Ratings are four travelers' aggregate scores out of 5 (snapshot: December 26, 2026). Activities rated 3.75 or higher are shown as sacrifices or unscheduled extras. Equivalent ryokan and onsen experiences are not necessarily lost. Dates, hotel availability, travel times and reservations have not been finalized. The Takayama autumn festival is held October 9–10; verify the 2027 program before booking.</footer>
 </main><div class="toast" id="toast" role="status" hidden></div>
 <script>
@@ -48,13 +64,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const scoreList=items=>[...items].sort((a,b)=>b[1]-a[1]).map(([name,rating,sub])=>'<li><div>'+esc(name)+(sub?'<span class="alt">Comparable experience elsewhere</span>':'')+'</div><span class="score">'+fmt(rating)+'</span></li>').join("");
 function routeHtml(route){return '<div class="route" aria-label="'+esc(route.map(([place,n])=>n+' nights in '+place).join(', '))+'">'+route.map(([place,n])=>'<div class="stop" style="--n:'+n+';--c:var('+colors[place]+')"><div class="bar"></div><b>'+esc(place)+'</b><span>'+n+' nights</span></div>').join('')+'</div>'}
 function card(d){
-return '<article class="card" style="--key:var('+d.key+')" aria-label="Option '+d.id+'"><header class="cardhead"><div class="cardname"><span class="letter">'+d.id+'</span><div><h2>'+esc(d.name)+'</h2><p class="subtitle">'+esc(d.subtitle)+'</p></div></div>'+routeHtml(d.route)+'<p class="gain"><strong>Gain:</strong> '+esc(d.gain)+'</p></header><section class="section"><h3>Day by day</h3><ol class="days">'+d.days.map((t,i)=>'<li'+(d.special.includes(i+1)?' class="special"':'')+'><span class="num">D'+(i+1)+'</span><span>'+(d.id==="B"&&i===3?'<strong>Takayama autumn festival</strong>, onsen relaxation':esc(t))+'</span></li>').join('')+'</ol></section><section class="section"><div class="loss-title"><h3>Sacrifices</h3><span class="threshold">3.75+ / 5</span></div><p class="lossnote">Highly rated activities outside this route.</p><ul class="ratings">'+scoreList(d.out)+'</ul>'+(d.add.length?'<div class="addon"><h4>Possible Takayama add-ons (not scheduled)</h4><ul class="ratings">'+scoreList(d.add)+'</ul></div>':'')+(d.note?'<p class="note">'+esc(d.note)+'</p>':'')+'</section></article>'}
+return '<article class="card" style="--key:var('+d.key+')" aria-label="Option '+d.id+'"><header class="cardhead"><div class="cardname"><span class="letter">'+d.id+'</span><div><h2>'+esc(d.name)+'</h2><p class="subtitle">'+esc(d.subtitle)+'</p></div></div>'+routeHtml(d.route)+'<p class="gain"><strong>Gain:</strong> '+esc(d.gain)+'</p></header><section class="section"><h3>Day by day</h3><ol class="days">'+d.days.map((t,i)=>'<li'+(d.special.includes(i+1)?' class="special"':'')+'><span class="num">D'+(i+1)+'</span><span>'+(d.id==="B"&&i===3?'<strong>Takayama autumn festival</strong>, onsen relaxation':esc(t))+'</span></li>').join('')+'</ol></section><section class="section"><div class="loss-title"><h3>Sacrifices</h3><span class="threshold">3.75+ / 5</span></div><p class="lossnote">Highly rated activities outside this route.</p><ul class="ratings">'+scoreList(d.out)+'</ul>'+(d.add.length?'<div class="addon"><h4>Possible Takayama add-ons (not scheduled)</h4><ul class="ratings">'+scoreList(d.add)+'</ul></div>':'')+(d.note?'<p class="note">'+esc(d.note)+'</p>':'')+(current!=="all"?'<div class="single-extras"><h3>High-rated extras</h3><p>Not scheduled, but could fit without changing the route.</p><ul class="ratings">'+extras.map(([name,rating,place])=>'<li><div>'+esc(name)+'<span class="opportunity">'+esc(place)+'</span></div><span class="score">'+fmt(rating)+'</span></li>').join("")+'</ul></div>':'')+'</section></article>'}
 const cards=document.getElementById("cards");
 const tabs=[...document.querySelectorAll("[data-view]")];
 let current="all";
 function render(view){
 current=["A","B","C","all"].includes(view)?view:"all";
 cards.classList.toggle('single',current!=="all");
+document.getElementById("common").hidden=current!=="all";
 cards.innerHTML=options.filter(d=>current==="all"||d.id===current).map(card).join("");
 tabs.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.view===current)));
 }
